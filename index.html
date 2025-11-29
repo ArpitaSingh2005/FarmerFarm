@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website with Hero Slider & Sign In</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    
+    .hero-slide {
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* Light overlay */
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: black;
+      max-width: 700px;
+    }
+
+    
+    .hero-content p {
+      margin-bottom: 20px;
+    }
+
+    
+    .carousel-indicators [data-bs-target] {
+      background-color: black;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .carousel-indicators .active {
+      background-color: white;
+    }
+
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      filter: invert(1) brightness(2);
+      width: 45px;
+      height: 45px;
+    }
+
+    .nav-inline-right { display:flex; gap:.5rem; align-items:center; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" href="#">
+        <img src="logo.jpg" alt="Logo" width="40" class="me-2">
+        FarmerFarm
+      </a>
+
+      <!-- Menu toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+
+        <!-- Center Nav Links -->
+        <ul class="navbar-nav mb-2 mb-lg-0">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+
+          <!-- Dropdown -->
+          <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">
+    Our Services
+  </a>
+
+  <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+    <li><a class="dropdown-item" href="service.html">Our Services</a></li>
+  </ul>
+</li>
+
+
+        <!-- Right contact & sign in buttons -->
+        <div class="ms-lg-3 mt-3 mt-lg-0 nav-inline-right" id="navRightArea">
+          <!-- These elements are toggled by JS based on sign-in state -->
+
+          <!-- Default Contact button -->
+          <a class="btn btn-primary" href="#" id="contactBtn">Contact Us</a>
+
+          <!-- Sign In button (shown when not signed in) -->
+          <button class="btn btn-outline-dark" id="signInBtn" data-bs-toggle="modal" data-bs-target="#signInModal">Sign In</button>
+
+          <!-- Placeholder for user dropdown when signed in (injected by JS) -->
+          <div id="userDropdownContainer"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <div id="heroSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <!-- Indicators (dots) -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="hero-slide" style="background-image: url('smile.avif');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1>89.4% of the farmers in india are small and marginal farmers</h1>
+            <p>Join the community and start selling your harvest today.<br>
+            Connect Farmers & Buyers Across India</p>
+            <a href="#" class="btn btn-dark">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="hero-slide" style="background-image: url('vegiies.jpg');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1>Sell Your Farm Products Directly to Buyers</h1>
+            <p>List your crops, vegetables, and farm products easily and reach thousands of buyers.</p>
+            <a href="#" class="btn btn-dark">Start Selling</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="hero-slide" style="background-image: url('fruits2.jpg');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1>Fresh Produce, Straight from Farms</h1>
+            <p>Buy and sell fresh produce directly—no middlemen, no extra cost.</p>
+            <a href="#" class="btn btn-dark">Explore</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Arrows -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+  <!-- Sign In Modal -->
+  <div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="signInForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="signInModalLabel">Sign In</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+
+          <div id="signInAlert" class="alert d-none" role="alert"></div>
+
+          <div class="mb-3">
+            <label for="emailInput" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="emailInput" placeholder="name@example.com" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="passwordInput" class="form-label">Password</label>
+            <input type="password" class="form-control" id="passwordInput" placeholder="Enter password" required minlength="4">
+            <div class="invalid-feedback">Please enter your password (min 4 chars).</div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberCheck">
+            <label class="form-check-label" for="rememberCheck">Remember me</label>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ---------- Simple client-side sign-in simulation ----------
+    // NOTE: Replace fakeSignIn with real API call for production
+
+    const signInForm = document.getElementById('signInForm');
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const rememberCheck = document.getElementById('rememberCheck');
+    const signInModalEl = document.getElementById('signInModal');
+    const signInModal = bootstrap.Modal.getOrCreateInstance(signInModalEl);
+    const signInAlert = document.getElementById('signInAlert');
+
+    function showAlert(msg, type = 'danger') {
+      signInAlert.className = 'alert alert-' + type;
+      signInAlert.textContent = msg;
+      signInAlert.classList.remove('d-none');
+    }
+    function hideAlert() {
+      signInAlert.classList.add('d-none');
+    }
+
+    // Simple validation helper
+    function validEmail(email) {
+      // basic email regex
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // fake sign-in: accepts any non-empty password and valid email
+    function fakeSignIn(email, password) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (!validEmail(email)) return reject('Invalid email format');
+          if (!password || password.length < 1) return reject('Password required');
+          // simulate a user object returned from server
+          resolve({ email: email, name: email.split('@')[0] });
+        }, 400); // simulate network delay
+      });
+    }
+
+    // Update navbar UI based on signed-in state
+    function updateNavUI() {
+      const user = JSON.parse(localStorage.getItem('ff_user') || 'null');
+      const navRight = document.getElementById('navRightArea');
+      const contactBtn = document.getElementById('contactBtn');
+      const signInBtn = document.getElementById('signInBtn');
+      const userContainer = document.getElementById('userDropdownContainer');
+
+      if (user) {
+        // hide contact & sign in; show user dropdown
+        contactBtn.classList.add('d-none');
+        signInBtn.classList.add('d-none');
+
+        userContainer.innerHTML = `
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" id="userMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+              ${escapeHtml(user.name)}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuBtn">
+              <li><h6 class="dropdown-header">${escapeHtml(user.email)}</h6></li>
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger" id="signOutBtn">Sign Out</button></li>
+            </ul>
+          </div>
+        `;
+
+        // attach sign out handler
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+          localStorage.removeItem('ff_user');
+          updateNavUI();
+        });
+
+      } else {
+        // no user: show contact & sign in, clear container
+        contactBtn.classList.remove('d-none');
+        signInBtn.classList.remove('d-none');
+        userContainer.innerHTML = '';
+      }
+    }
+
+    // escape html to avoid injection (simple)
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // handle form submit
+    signInForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      // simple client-side validation
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      let invalid = false;
+      if (!validEmail(email)) {
+        emailInput.classList.add('is-invalid');
+        invalid = true;
+      } else {
+        emailInput.classList.remove('is-invalid');
+      }
+
+      if (!password || password.length < 4) {
+        passwordInput.classList.add('is-invalid');
+        invalid = true;
+      } else {
+        passwordInput.classList.remove('is-invalid');
+      }
+
+      if (invalid) {
+        showAlert('Please fix the highlighted fields.', 'warning');
+        return;
+      }
+
+      try {
+        // simulate sign-in (replace with fetch to your API)
+        const user = await fakeSignIn(email, password);
+
+        // if remember checked -> store in localStorage. If not checked, still store so UI shows signed in until page reload
+        if (rememberCheck.checked) {
+          localStorage.setItem('ff_user', JSON.stringify(user));
+        } else {
+          // temporary session storage (cleared on reload) - for demo we'll still put in localStorage but can change to sessionStorage:
+          localStorage.setItem('ff_user', JSON.stringify(user));
+        }
+
+        // close modal and update UI
+        signInModal.hide();
+        // clear inputs
+        signInForm.reset();
+        updateNavUI();
+
+      } catch (errMsg) {
+        showAlert(errMsg || 'Sign in failed, try again.');
+      }
+    });
+
+    // on modal show, clear alert
+    signInModalEl.addEventListener('show.bs.modal', () => {
+      hideAlert();
+      emailInput.classList.remove('is-invalid');
+      passwordInput.classList.remove('is-invalid');
+    });
+
+    // initialize UI on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNavUI();
+    });
+
+  </script>
+
+</body>
+</html>
